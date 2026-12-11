@@ -1,0 +1,214 @@
+/* Enneagramm-Kompass: neutrale Gestaltung, nur Systemschriften. */
+
+:root {
+  --hg: #f4f5f7;
+  --karte: #ffffff;
+  --text: #1d2330;
+  --gedaempft: #5b6475;
+  --rand: #d6dbe3;
+  --akzent: #2c6a6e;
+  --akzent-text: #ffffff;
+  --akzent-hell: #e2efef;
+  --gelb: #9a6a12;
+  --gelb-hell: #fbf3e2;
+  --gefahr: #a23b3b;
+  --radius: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hg: #15181e;
+    --karte: #1f242c;
+    --text: #e8ebf0;
+    --gedaempft: #a3abb9;
+    --rand: #3a414d;
+    --akzent: #6fb3b7;
+    --akzent-text: #0f1a1b;
+    --akzent-hell: #243839;
+    --gelb: #e0b45c;
+    --gelb-hell: #352c1a;
+    --gefahr: #e58b8b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0 auto;
+  max-width: 42rem;
+  padding: 0.75rem 1rem 2rem;
+  background: var(--hg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+a { color: var(--akzent); }
+
+h1, h2 { line-height: 1.3; }
+h1 { font-size: 1.6rem; margin: 0.25rem 0 0.75rem; }
+h2 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+h1:focus, h2:focus { outline: none; }
+
+.kopf { padding: 0.25rem 0 0.75rem; }
+.marke { font-weight: 600; color: var(--gedaempft); letter-spacing: 0.02em; }
+
+.fuss { margin-top: 1.5rem; text-align: center; font-size: 0.9rem; }
+
+.karte {
+  background: var(--karte);
+  border: 1px solid var(--rand);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.lead { font-size: 1.1rem; }
+.klein { font-size: 0.9rem; color: var(--gedaempft); }
+.teil { margin: 0.75rem 0 0; font-size: 0.9rem; color: var(--gedaempft); }
+.hinweis { margin: 0.75rem 0 0; color: var(--gedaempft); }
+.frage { font-size: 1.25rem; font-weight: 600; margin: 0.5rem 0 1rem; }
+
+.meldung {
+  background: var(--akzent-hell);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+}
+
+/* Fortschritt */
+.fortschritt {
+  height: 6px;
+  background: var(--rand);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.balken { height: 100%; background: var(--akzent); transition: width 0.3s ease; }
+
+/* Knöpfe */
+.knopf {
+  font: inherit;
+  min-height: 48px;
+  padding: 0.7rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid var(--akzent);
+  background: transparent;
+  color: var(--akzent);
+  cursor: pointer;
+}
+.knopf.haupt { background: var(--akzent); color: var(--akzent-text); font-weight: 600; }
+.knopf.gefahr { border-color: var(--gefahr); color: var(--gefahr); }
+.knopf.scharf { background: var(--gefahr); border-color: var(--gefahr); color: var(--karte); font-weight: 600; }
+.knopf:focus-visible, .option:focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; }
+
+.knoepfe { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 0.5rem; }
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+/* Antworten */
+.optionen { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.option {
+  font: inherit;
+  color: inherit;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.75rem 0.85rem;
+  text-align: left;
+  background: var(--karte);
+  border: 1px solid var(--rand);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.option:hover { border-color: var(--akzent); }
+.option .nummer {
+  flex: 0 0 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--hg);
+  color: var(--gedaempft);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.option .text { padding-top: 0.1rem; }
+.option.keine { color: var(--gedaempft); }
+.option.gewaehlt {
+  border: 2px solid var(--akzent);
+  background: var(--akzent-hell);
+  padding: calc(0.75rem - 1px) calc(0.85rem - 1px);
+}
+.option.gewaehlt .nummer { background: var(--akzent); color: var(--akzent-text); }
+
+/* Ergebnis */
+.sicherheit {
+  border-left: 4px solid var(--akzent);
+  padding: 0.4rem 0 0.4rem 0.8rem;
+}
+.sicherheit.erkennbar, .sicherheit.knapp { border-left-color: var(--gelb); }
+
+.warnung {
+  background: var(--gelb-hell);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+}
+
+.fakten { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1rem; margin: 1rem 0; }
+.fakten dt { color: var(--gedaempft); }
+.fakten dd { margin: 0; }
+
+.kandidaten { list-style: none; padding: 0; margin: 0.5rem 0 1rem; }
+.kandidaten li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.2rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.kandidaten .name { grid-column: 1; }
+.kandidaten .zahl { grid-column: 2; color: var(--gedaempft); font-size: 0.9rem; }
+.kandidaten .skalenbalken {
+  grid-column: 1 / 3;
+  height: 8px;
+  background: var(--rand);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.kandidaten .wert { height: 100%; background: var(--gedaempft); }
+.kandidaten li.kern .name { font-weight: 600; }
+.kandidaten li.kern .wert { background: var(--akzent); }
+
+.merksatz { font-style: italic; }
+
+.code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+  background: var(--hg);
+  border: 1px dashed var(--rand);
+  border-radius: 8px;
+  padding: 0.75rem;
+  word-break: break-all;
+  user-select: all;
+  -webkit-user-select: all;
+}
+.status { min-height: 1.5em; font-size: 0.95rem; color: var(--gedaempft); }
+
+.unsichtbar { position: fixed; left: -9999px; top: 0; opacity: 0; }
+
+/* Hinweisseite */
+.hinweise li { margin-bottom: 0.4rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .balken { transition: none; }
+}
